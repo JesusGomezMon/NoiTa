@@ -16,8 +16,7 @@ export default function Layout() {
     { to: "/surprises", label: t("nav.surprises") },
     { to: "/statistics", label: t("nav.statistics") },
     { to: "/badges", label: t("nav.badges") },
-    { to: "/notifications", label: t("nav.notifications") },
-    { to: "/profile", label: t("nav.profile") }
+    { to: "/notifications", label: t("nav.notifications") }
   ];
 
   const initials = user?.name ? user.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase() : "?";
@@ -25,41 +24,47 @@ export default function Layout() {
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <nav className="nav">
-        <NavLink to="/" className="nav-logo">
-          NoiTa <span>♡</span>
-        </NavLink>
-        <ul className="nav-links">
-          {navItems.map((item) => (
-            <li key={item.to}>
-              <NavLink
-                to={item.to}
-                end={item.to === "/"}
-                className={({ isActive }) => (isActive ? "active" : "")}
-                title={item.label}
-              >
-                {item.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
+        <div className="nav-left">
+          <NavLink to="/" className="nav-logo">
+            NoiTa <span>♡</span>
+          </NavLink>
+        </div>
+
+        <div className="nav-center">
+          <ul className="nav-links">
+            {navItems.map((item) => (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  end={item.to === "/"}
+                  className={({ isActive }) => (isActive ? "active" : "")}
+                  title={item.label}
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div className="nav-right">
-          <button type="button" className="nav-lang" onClick={toggleLang}>
-            {lang === "es" ? "EN" : "ES"}
-          </button>
           {unreadCount > 0 && (
-            <Link to="/notifications" className="chip" style={{ fontSize: "0.75rem", padding: "0.25rem 0.5rem" }} title={t("nav.notifications")}>
+            <Link to="/notifications" className="nav-notif-badge" title={t("nav.notifications")}>
               {unreadCount}
             </Link>
           )}
-          <div className="nav-user">
+          <button type="button" className="nav-lang" onClick={toggleLang}>
+            {lang === "es" ? "EN" : "ES"}
+          </button>
+          <Link to="/profile" className="nav-user nav-user-link" title={t("nav.profile")}>
             {user?.avatar ? (
               <img src={user.avatar} alt="" className="avatar-img avatar-sm" />
             ) : (
               <div className="avatar-sm">{initials}</div>
             )}
             <span>{user?.name || "Usuario"}</span>
-          </div>
-          <button type="button" className="btn-logout" onClick={logout}>
+          </Link>
+          <button type="button" className="btn-logout" onClick={logout} title={t("nav.logout")}>
             {t("nav.logout")}
           </button>
         </div>
