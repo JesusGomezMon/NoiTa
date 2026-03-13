@@ -63,135 +63,83 @@ export default function Goals() {
     }
   };
 
-  if (loading) return <div style={{ color: "var(--color-text)" }}>{t("common.loading")}</div>;
-
-  const inputStyle = {
-    padding: "0.6rem",
-    borderRadius: "8px",
-    border: "1px solid var(--color-border)",
-    background: "var(--color-surface)",
-    color: "var(--color-text)"
-  };
+  if (loading) return <div className="animate" style={{ color: "var(--ink)" }}>{t("common.loading")}</div>;
 
   return (
-    <div>
-      <h1 style={{ color: "var(--color-text)" }}>{t("goals.title")}</h1>
-      <form onSubmit={handleCreate} style={{ marginTop: "1.5rem", display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-        <input
-          placeholder={t("goals.titlePlaceholder")}
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          style={{ ...inputStyle, minWidth: 150 }}
-        />
-        <input
-          type="number"
-          placeholder={t("goals.target")}
-          value={targetAmount}
-          onChange={(e) => setTargetAmount(e.target.value)}
-          style={{ ...inputStyle, width: 100 }}
-        />
-        <input
-          type="number"
-          placeholder={t("goals.current")}
-          value={currentAmount}
-          onChange={(e) => setCurrentAmount(e.target.value)}
-          style={{ ...inputStyle, width: 100 }}
-        />
-        <button
-          type="submit"
-          style={{
-            background: "var(--color-primary)",
-            color: "white",
-            border: "none",
-            padding: "0.6rem 1.2rem",
-            borderRadius: "8px"
-          }}
-        >
-          {t("goals.create")}
-        </button>
-      </form>
-      <ul style={{ listStyle: "none", marginTop: "2rem" }}>
-        {goals.map((goal) => {
-          const pct = Math.min(100, (goal.currentAmount / goal.targetAmount) * 100);
-          return (
-            <li
-              key={goal._id}
-              style={{
-                background: "var(--color-surface)",
-                padding: "1rem",
-                borderRadius: "8px",
-                marginBottom: "0.5rem",
-                border: "1px solid var(--color-border)"
-              }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontWeight: 600, color: "var(--color-text)" }}>{goal.title}</span>
-                <span style={{ color: "var(--color-text-muted)" }}>
-                  {goal.currentAmount} / {goal.targetAmount}
-                </span>
-              </div>
-              <div
-                style={{
-                  height: 8,
-                  background: "var(--color-border)",
-                  borderRadius: 4,
-                  marginTop: "0.5rem",
-                  overflow: "hidden"
-                }}
-              >
-                <div
-                  style={{
-                    width: `${pct}%`,
-                    height: "100%",
-                    background: goal.achieved ? "var(--color-primary)" : "var(--color-accent)",
-                    transition: "width 0.3s"
-                  }}
-                />
-              </div>
-              <div style={{ marginTop: "0.5rem", display: "flex", gap: "0.5rem", alignItems: "center" }}>
-                {!goal.achieved && (
-                  <input
-                    type="number"
-                    placeholder={t("goals.add")}
-                    style={{
-                      width: 80,
-                      padding: "0.3rem",
-                      borderRadius: "6px",
-                      border: "1px solid var(--color-border)",
-                      background: "var(--color-bg)",
-                      color: "var(--color-text)"
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        const val = Number(e.target.value);
-                        if (!isNaN(val)) updateProgress(goal, goal.currentAmount + val);
-                        e.target.value = "";
-                      }
-                    }}
-                  />
-                )}
-                <button
-                  onClick={() => handleDelete(goal._id)}
-                  style={{
-                    background: "#d32f2f",
-                    color: "white",
-                    border: "1px solid #b71c1c",
-                    padding: "0.3rem 0.6rem",
-                    borderRadius: "6px",
-                    fontSize: "0.85rem",
-                    fontWeight: 700
-                  }}
-                >
-                  {t("goals.delete")}
-                </button>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      {goals.length === 0 && (
-        <p style={{ color: "var(--color-text-muted)", marginTop: "1rem" }}>{t("goals.empty")}</p>
-      )}
+    <div className="animate">
+      <div className="section-header">
+        <h1 className="section-title">{t("goals.title")}</h1>
+      </div>
+      <div className="card">
+        <form onSubmit={handleCreate} className="input-group" style={{ flexWrap: "wrap", marginBottom: "1rem", gap: "0.5rem" }}>
+          <input
+            className="field"
+            placeholder={t("goals.titlePlaceholder")}
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            style={{ minWidth: 150 }}
+          />
+          <input
+            type="number"
+            className="field"
+            placeholder={t("goals.target")}
+            value={targetAmount}
+            onChange={(e) => setTargetAmount(e.target.value)}
+            style={{ width: 100 }}
+          />
+          <input
+            type="number"
+            className="field"
+            placeholder={t("goals.current")}
+            value={currentAmount}
+            onChange={(e) => setCurrentAmount(e.target.value)}
+            style={{ width: 100 }}
+          />
+          <button type="submit" className="btn-primary">
+            {t("goals.create")}
+          </button>
+        </form>
+        <div className="divider" />
+        <ul style={{ listStyle: "none" }}>
+          {goals.map((goal) => {
+            const pct = Math.min(100, (goal.currentAmount / goal.targetAmount) * 100);
+            return (
+              <li key={goal._id} className="goal-item" style={{ padding: "1rem", background: "var(--rose-petal)", borderRadius: 14, marginBottom: "0.75rem", border: "1px solid var(--border)" }}>
+                <div className="goal-header">
+                  <span className="goal-name">{goal.title}</span>
+                  <span className="goal-nums">{goal.currentAmount} / {goal.targetAmount}</span>
+                </div>
+                <div className="progress-track">
+                  <div className="progress-fill" style={{ width: `${pct}%` }} />
+                </div>
+                <div style={{ marginTop: "0.5rem", display: "flex", gap: "0.5rem", alignItems: "center" }}>
+                  {!goal.achieved && (
+                    <input
+                      type="number"
+                      className="field"
+                      placeholder={t("goals.add")}
+                      style={{ width: 80, padding: "0.3rem 0.5rem" }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          const val = Number(e.target.value);
+                          if (!isNaN(val)) updateProgress(goal, goal.currentAmount + val);
+                          e.target.value = "";
+                        }
+                      }}
+                    />
+                  )}
+                  <button type="button" className="btn-delete" onClick={() => handleDelete(goal._id)}>
+                    {t("goals.delete")}
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        {goals.length === 0 && (
+          <p style={{ color: "var(--ink-light)", marginTop: "1rem", fontSize: "0.9rem" }}>{t("goals.empty")}</p>
+        )}
+      </div>
     </div>
   );
 }

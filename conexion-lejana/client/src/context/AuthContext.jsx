@@ -25,18 +25,18 @@ export function AuthProvider({ children }) {
   const login = async (email, password, pushToken) => {
     const { data } = await api.post("/auth/login", { email, password, pushToken });
     localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify({ _id: data._id, name: data.name, email: data.email, coupleId: data.coupleId }));
+    localStorage.setItem("user", JSON.stringify({ _id: data._id, name: data.name, email: data.email, coupleId: data.coupleId, avatar: data.avatar }));
     api.defaults.headers.common["Authorization"] = `Bearer ${data.token}`;
-    setUser({ _id: data._id, name: data.name, email: data.email, coupleId: data.coupleId });
+    setUser({ _id: data._id, name: data.name, email: data.email, coupleId: data.coupleId, avatar: data.avatar });
     return data;
   };
 
   const register = async (name, email, password, city) => {
     const { data } = await api.post("/auth/register", { name, email, password, city });
     localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify({ _id: data._id, name: data.name, email: data.email, coupleId: data.coupleId }));
+    localStorage.setItem("user", JSON.stringify({ _id: data._id, name: data.name, email: data.email, coupleId: data.coupleId, avatar: data.avatar }));
     api.defaults.headers.common["Authorization"] = `Bearer ${data.token}`;
-    setUser({ _id: data._id, name: data.name, email: data.email, coupleId: data.coupleId });
+    setUser({ _id: data._id, name: data.name, email: data.email, coupleId: data.coupleId, avatar: data.avatar });
     return data;
   };
 
@@ -53,8 +53,20 @@ export function AuthProvider({ children }) {
     localStorage.setItem("user", JSON.stringify(newUser));
   };
 
+  const refreshProfile = async () => {
+    const { data } = await api.get("/auth/profile");
+    const userData = { _id: data._id, name: data.name, email: data.email, coupleId: data.coupleId, avatar: data.avatar };
+    if (data.token) {
+      localStorage.setItem("token", data.token);
+      api.defaults.headers.common["Authorization"] = `Bearer ${data.token}`;
+    }
+    setUser(userData);
+    localStorage.setItem("user", JSON.stringify(userData));
+    return userData;
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUser }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUser, refreshProfile }}>
       {children}
     </AuthContext.Provider>
   );

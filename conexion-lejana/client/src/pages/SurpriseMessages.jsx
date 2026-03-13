@@ -48,13 +48,17 @@ export default function SurpriseMessages() {
     }
   };
 
-  if (loading) return <div style={{ color: "var(--color-text)" }}>{t("common.loading")}</div>;
+  if (loading) return <div className="animate" style={{ color: "var(--ink)" }}>{t("common.loading")}</div>;
 
   if (!user?.coupleId) {
     return (
-      <div>
-        <h1 style={{ color: "var(--color-text)" }}>{t("surprises.title")}</h1>
-        <p style={{ color: "var(--color-text-muted)", marginTop: "1rem" }}>{t("surprises.needPartner")}</p>
+      <div className="animate">
+        <div className="section-header">
+          <h1 className="section-title">{t("surprises.title")}</h1>
+        </div>
+        <div className="card">
+          <p style={{ color: "var(--ink-light)" }}>{t("surprises.needPartner")}</p>
+        </div>
       </div>
     );
   }
@@ -63,118 +67,83 @@ export default function SurpriseMessages() {
   const sent = surprises.filter((s) => s.senderId?._id === user._id);
 
   return (
-    <div>
-      <h1 style={{ color: "var(--color-text)" }}>{t("surprises.title")}</h1>
-      <p style={{ color: "var(--color-text-muted)", marginTop: "0.5rem" }}>
+    <div className="animate">
+      <div className="section-header">
+        <h1 className="section-title">{t("surprises.title")}</h1>
+      </div>
+      <p style={{ color: "var(--ink-light)", marginBottom: "1.5rem", fontSize: "0.9rem" }}>
         {t("surprises.description")}
       </p>
 
-      <form onSubmit={handleCreate} style={{ marginTop: "1.5rem" }}>
-        <textarea
-          placeholder={t("surprises.placeholder")}
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-          rows={3}
-          style={{
-            width: "100%",
-            maxWidth: 400,
-            padding: "0.75rem",
-            borderRadius: "8px",
-            border: "1px solid var(--color-border)",
-            background: "var(--color-surface)",
-            color: "var(--color-text)",
-            resize: "vertical"
-          }}
-        />
-        <input
-          type="datetime-local"
-          value={unlockDate}
-          onChange={(e) => setUnlockDate(e.target.value)}
-          required
-          style={{
-            display: "block",
-            marginTop: "0.5rem",
-            padding: "0.5rem",
-            borderRadius: "8px",
-            border: "1px solid var(--color-border)",
-            background: "var(--color-surface)",
-            color: "var(--color-text)"
-          }}
-        />
-        <button
-          type="submit"
-          style={{
-            marginTop: "0.5rem",
-            background: "var(--color-primary)",
-            color: "white",
-            border: "none",
-            padding: "0.5rem 1rem",
-            borderRadius: "8px"
-          }}
-        >
-          {t("surprises.send")}
-        </button>
-      </form>
-
-      <h2 style={{ marginTop: "2rem", fontSize: "1.1rem", color: "var(--color-text)" }}>{t("surprises.received")}</h2>
-      {received.map((s) => {
-        const canOpen = new Date() >= new Date(s.unlockDate);
-        return (
-          <div
-            key={s._id}
-            style={{
-              background: "var(--color-surface)",
-              padding: "1rem",
-              borderRadius: "8px",
-              marginTop: "0.5rem",
-              maxWidth: 400,
-              border: "1px solid var(--color-border)"
-            }}
-          >
-            {s.opened ? (
-              <p style={{ color: "var(--color-text)" }}>{s.content}</p>
-            ) : canOpen ? (
-              <div>
-                <p style={{ color: "var(--color-text-muted)", marginBottom: "0.5rem" }}>{t("surprises.from")} {s.senderId?.name}</p>
-                <button
-                  onClick={() => openSurprise(s._id)}
-                  style={{
-                    background: "var(--color-primary)",
-                    color: "white",
-                    border: "none",
-                    padding: "0.5rem 1rem",
-                    borderRadius: "8px"
-                  }}
-                >
-                  {t("surprises.openMessage")}
-                </button>
+      <div className="two-col">
+        <div className="card">
+          <div className="card-title">{t("surprises.received")}</div>
+          {received.map((s) => {
+            const canOpen = new Date() >= new Date(s.unlockDate);
+            return (
+              <div key={s._id} className="surprise-item">
+                <div className="surprise-icon">{s.opened ? "🎁" : canOpen ? "🎁" : "🔒"}</div>
+                <div className="surprise-body">
+                  <div className="surprise-from">{t("surprises.from")} {s.senderId?.name}</div>
+                  <div className="surprise-status">
+                    {s.opened ? s.content : canOpen ? t("surprises.openMessage") : t("surprises.unlocksOn") + " " + new Date(s.unlockDate).toLocaleDateString()}
+                  </div>
+                </div>
+                {s.opened ? (
+                  <span className="btn-locked">✓</span>
+                ) : canOpen ? (
+                  <button type="button" className="btn-open" onClick={() => openSurprise(s._id)}>
+                    {t("surprises.openMessage")}
+                  </button>
+                ) : (
+                  <div className="btn-locked">🔒</div>
+                )}
               </div>
-            ) : (
-              <p style={{ color: "var(--color-text-muted)" }}>
-                {t("surprises.unlocksOn")} {new Date(s.unlockDate).toLocaleDateString()}
-              </p>
-            )}
-          </div>
-        );
-      })}
-
-      <h2 style={{ marginTop: "2rem", fontSize: "1.1rem", color: "var(--color-text)" }}>{t("surprises.sent")}</h2>
-      {sent.map((s) => (
-        <div
-          key={s._id}
-          style={{
-            background: "var(--color-surface)",
-            padding: "1rem",
-            borderRadius: "8px",
-            marginTop: "0.5rem",
-            maxWidth: 400,
-            border: "1px solid var(--color-border)"
-          }}
-        >
-          <p style={{ color: "var(--color-text-muted)", fontSize: "0.9rem" }}>{t("surprises.to")} {s.receiverId?.name}</p>
-          <p style={{ color: "var(--color-text)" }}>{s.opened ? t("surprises.opened") : `${t("surprises.unlock")}: ${new Date(s.unlockDate).toLocaleDateString()}`}</p>
+            );
+          })}
+          {received.length === 0 && <p style={{ color: "var(--ink-light)", fontSize: "0.9rem" }}>—</p>}
         </div>
-      ))}
+
+        <div>
+          <div className="card" style={{ marginBottom: "1rem" }}>
+            <div className="card-title">{t("surprises.sent")}</div>
+            {sent.map((s) => (
+              <div key={s._id} className="surprise-item">
+                <div className="surprise-icon">📤</div>
+                <div className="surprise-body">
+                  <div className="surprise-from">{t("surprises.to")} {s.receiverId?.name}</div>
+                  <div className="surprise-status">{s.opened ? t("surprises.opened") : new Date(s.unlockDate).toLocaleDateString()}</div>
+                </div>
+              </div>
+            ))}
+            {sent.length === 0 && <p style={{ color: "var(--ink-light)", fontSize: "0.9rem" }}>—</p>}
+          </div>
+
+          <div className="card">
+            <div className="card-title">+ {t("surprises.send")}</div>
+            <form onSubmit={handleCreate} style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+              <textarea
+                className="field"
+                placeholder={t("surprises.placeholder")}
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                rows={3}
+                style={{ resize: "vertical", padding: "0.75rem" }}
+              />
+              <input
+                type="datetime-local"
+                className="field"
+                value={unlockDate}
+                onChange={(e) => setUnlockDate(e.target.value)}
+                required
+              />
+              <button type="submit" className="btn-primary">
+                {t("surprises.send")}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -5,9 +5,11 @@ export const translations = {
       tasks: "Tareas",
       goals: "Metas",
       feed: "Feed",
+      chat: "Chat",
       surprises: "Sorpresas",
       statistics: "Estadísticas",
       badges: "Insignias",
+      notifications: "Notificaciones",
       profile: "Perfil",
       logout: "Salir"
     },
@@ -111,8 +113,31 @@ export const translations = {
     },
     badges: {
       title: "Insignias",
-      description: "Logros desbloqueados por tu pareja.",
-      empty: "Aún no tienes insignias. Completa tareas, logra metas y acumula días juntos para desbloquearlas."
+      description: "Desbloquea logros por días, tareas, metas, publicaciones y sorpresas. Completa todo para obtener recompensas.",
+      empty: "Completa actividades para desbloquear logros.",
+      earned: "Desbloqueada",
+      locked: "Bloqueada",
+      progress: "Progreso",
+      daysTogether: "Días juntos",
+      tasksCompleted: "Tareas completadas",
+      goalsAchieved: "Metas logradas",
+      postsCreated: "Publicaciones",
+      surprisesSent: "Sorpresas enviadas",
+      surprisesOpened: "Sorpresas abiertas",
+      needPartner: "Necesitas tener pareja para ver insignias."
+    },
+    notifications: {
+      title: "Notificaciones",
+      empty: "No hay notificaciones.",
+      new: "Nuevo",
+      types: {
+        new_task: "Nueva tarea",
+        post_like: "Like en publicación",
+        goal_achieved: "Meta lograda",
+        surprise_opened: "Sorpresa abierta",
+        couple_request: "Solicitud de pareja",
+        couple_accepted: "Pareja aceptada"
+      }
     },
     profile: {
       title: "Perfil",
@@ -120,7 +145,15 @@ export const translations = {
       email: "Email",
       partner: "Pareja",
       connected: "Conectado",
-      noPartner: "Sin pareja"
+      noPartner: "Sin pareja",
+      changePhoto: "Cambiar foto",
+      removePhoto: "Quitar foto"
+    },
+    chat: {
+      title: "Chat",
+      needPartner: "Necesitas tener pareja para usar el chat.",
+      placeholder: "Escribe un mensaje...",
+      send: "Enviar"
     },
     common: {
       loading: "Cargando..."
@@ -132,9 +165,11 @@ export const translations = {
       tasks: "Tasks",
       goals: "Goals",
       feed: "Feed",
+      chat: "Chat",
       surprises: "Surprises",
       statistics: "Statistics",
       badges: "Badges",
+      notifications: "Notifications",
       profile: "Profile",
       logout: "Logout"
     },
@@ -238,8 +273,31 @@ export const translations = {
     },
     badges: {
       title: "Badges",
-      description: "Achievements unlocked by your couple.",
-      empty: "You don't have badges yet. Complete tasks, achieve goals and accumulate days together to unlock them."
+      description: "Unlock achievements for days, tasks, goals, posts and surprises. Complete everything to get platinum.",
+      empty: "Complete activities to unlock achievements.",
+      earned: "Unlocked",
+      locked: "Locked",
+      progress: "Progress",
+      daysTogether: "Days together",
+      tasksCompleted: "Tasks completed",
+      goalsAchieved: "Goals achieved",
+      postsCreated: "Posts created",
+      surprisesSent: "Surprises sent",
+      surprisesOpened: "Surprises opened",
+      needPartner: "You need a partner to view badges."
+    },
+    notifications: {
+      title: "Notifications",
+      empty: "No notifications.",
+      new: "New",
+      types: {
+        new_task: "New task",
+        post_like: "Post liked",
+        goal_achieved: "Goal achieved",
+        surprise_opened: "Surprise opened",
+        couple_request: "Partner request",
+        couple_accepted: "Partner accepted"
+      }
     },
     profile: {
       title: "Profile",
@@ -247,7 +305,15 @@ export const translations = {
       email: "Email",
       partner: "Partner",
       connected: "Connected",
-      noPartner: "No partner"
+      noPartner: "No partner",
+      changePhoto: "Change photo",
+      removePhoto: "Remove photo"
+    },
+    chat: {
+      title: "Chat",
+      needPartner: "You need a partner to use chat.",
+      placeholder: "Type a message...",
+      send: "Send"
     },
     common: {
       loading: "Loading..."

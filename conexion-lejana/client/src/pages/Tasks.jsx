@@ -58,111 +58,70 @@ export default function Tasks() {
     }
   };
 
-  if (loading) return <div style={{ color: "var(--color-text)" }}>{t("common.loading")}</div>;
+  if (loading) return <div className="animate" style={{ color: "var(--ink)" }}>{t("common.loading")}</div>;
 
-  const inputStyle = {
-    padding: "0.6rem",
-    borderRadius: "8px",
-    border: "1px solid var(--color-border)",
-    background: "var(--color-surface)",
-    color: "var(--color-text)",
-    minWidth: 200
-  };
+  const tagDone = t("tasks.complete") === "Completar" ? "Hecho" : "Done";
+  const tagPending = t("tasks.pending") === "Pendiente" ? "Pendiente" : "Pending";
 
   return (
-    <div>
-      <h1 style={{ color: "var(--color-text)" }}>{t("tasks.title")}</h1>
-      <form onSubmit={handleCreate} style={{ marginTop: "1.5rem", display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-        <input
-          placeholder={t("tasks.titlePlaceholder")}
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          style={inputStyle}
-        />
-        <input
-          placeholder={t("tasks.descPlaceholder")}
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          style={inputStyle}
-        />
-        <button
-          type="submit"
-          style={{
-            background: "var(--color-primary)",
-            color: "white",
-            border: "none",
-            padding: "0.6rem 1.2rem",
-            borderRadius: "8px"
-          }}
-        >
-          {t("tasks.create")}
-        </button>
-      </form>
-      <ul style={{ listStyle: "none", marginTop: "2rem" }}>
-        {tasks.map((task) => (
-          <li
-            key={task._id}
-            style={{
-              background: "var(--color-surface)",
-              padding: "1rem",
-              borderRadius: "8px",
-              marginBottom: "0.5rem",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              border: "1px solid var(--color-border)"
-            }}
-          >
-            <div>
-              <span
-                style={{
-                  textDecoration: task.status === "completed" ? "line-through" : "none",
-                  color: task.status === "completed" ? "var(--color-text-muted)" : "var(--color-text)"
-                }}
-              >
-                {task.title}
-              </span>
-              {task.description && (
-                <div style={{ fontSize: "0.9rem", color: "var(--color-text-muted)", marginTop: "0.25rem" }}>
-                  {task.description}
-                </div>
-              )}
-            </div>
-            <div style={{ display: "flex", gap: "0.5rem" }}>
-              <button
+    <div className="animate">
+      <div className="section-header">
+        <h1 className="section-title">{t("tasks.title")}</h1>
+      </div>
+      <div className="card">
+        <form onSubmit={handleCreate} className="input-group" style={{ flexWrap: "wrap", marginBottom: "1rem" }}>
+          <input
+            className="field"
+            placeholder={t("tasks.titlePlaceholder")}
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            style={{ minWidth: 200 }}
+          />
+          <input
+            className="field"
+            placeholder={t("tasks.descPlaceholder")}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            style={{ minWidth: 180 }}
+          />
+          <button type="submit" className="btn-primary">
+            {t("tasks.create")}
+          </button>
+        </form>
+        <div className="divider" />
+        <ul style={{ listStyle: "none" }}>
+          {tasks.map((task) => (
+            <li key={task._id} className="task-item" style={{ paddingRight: 0 }}>
+              <div
+                className={`task-check ${task.status === "completed" ? "done" : ""}`}
                 onClick={() => toggleStatus(task)}
-                style={{
-                  background: task.status === "completed" ? "var(--color-text-muted)" : "var(--color-primary)",
-                  color: "white",
-                  border: "none",
-                  padding: "0.4rem 0.8rem",
-                  borderRadius: "6px",
-                  fontSize: "0.85rem"
-                }}
-              >
-                {task.status === "completed" ? t("tasks.pending") : t("tasks.complete")}
-              </button>
+                onKeyDown={(e) => e.key === "Enter" && toggleStatus(task)}
+                role="button"
+                tabIndex={0}
+              />
+              <div style={{ flex: 1 }}>
+                <span className={`task-text ${task.status === "completed" ? "done" : ""}`}>{task.title}</span>
+                {task.description && (
+                  <div style={{ fontSize: "0.8rem", color: "var(--ink-light)", marginTop: "0.2rem" }}>{task.description}</div>
+                )}
+              </div>
+              <span className={`task-tag ${task.status === "completed" ? "tag-done" : "tag-pending"}`}>
+                {task.status === "completed" ? tagDone : tagPending}
+              </span>
               <button
+                type="button"
+                className="btn-delete"
                 onClick={() => handleDelete(task._id)}
-                style={{
-                  background: "#d32f2f",
-                  color: "white",
-                  border: "1px solid #b71c1c",
-                  padding: "0.4rem 0.8rem",
-                  borderRadius: "6px",
-                  fontSize: "0.85rem",
-                  fontWeight: 700
-                }}
               >
                 {t("tasks.delete")}
               </button>
-            </div>
-          </li>
-        ))}
-      </ul>
-      {tasks.length === 0 && (
-        <p style={{ color: "var(--color-text-muted)", marginTop: "1rem" }}>{t("tasks.empty")}</p>
-      )}
+            </li>
+          ))}
+        </ul>
+        {tasks.length === 0 && (
+          <p style={{ color: "var(--ink-light)", marginTop: "1rem", fontSize: "0.9rem" }}>{t("tasks.empty")}</p>
+        )}
+      </div>
     </div>
   );
 }

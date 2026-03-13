@@ -14,7 +14,8 @@ export const getStatistics = async (req, res) => {
         daysTogether: 0,
         tasksCompleted: 0,
         goalsAchieved: 0,
-        surpriseMessagesSent: 0
+        surpriseMessagesSent: 0,
+        badgesCount: 0
       });
     }
 
@@ -25,12 +26,15 @@ export const getStatistics = async (req, res) => {
     const surpriseMessagesSent = await SurpriseMessage.countDocuments({ coupleId: user.coupleId });
 
     await checkAndAssignBadges(user.coupleId);
+    const coupleUpdated = await Couple.findById(user.coupleId);
+    const badgesCount = coupleUpdated.badges?.length || 0;
 
     res.json({
       daysTogether,
       tasksCompleted,
       goalsAchieved,
-      surpriseMessagesSent
+      surpriseMessagesSent,
+      badgesCount
     });
   } catch (error) {
     res.status(500).json({ message: error.message });

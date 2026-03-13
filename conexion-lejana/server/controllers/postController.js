@@ -2,6 +2,7 @@ import Post from "../models/Post.js";
 import Couple from "../models/Couple.js";
 import User from "../models/User.js";
 import { createNotification } from "../utils/notificationService.js";
+import { checkAndAssignBadges } from "../utils/badgeService.js";
 
 export const getPublicPosts = async (req, res) => {
   try {
@@ -42,6 +43,7 @@ export const createPost = async (req, res) => {
       ...req.body,
       coupleId: user.coupleId
     });
+    await checkAndAssignBadges(user.coupleId);
     res.status(201).json(post);
   } catch (error) {
     res.status(500).json({ message: error.message });

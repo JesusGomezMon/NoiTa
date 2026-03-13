@@ -28,6 +28,7 @@ export const register = async (req, res) => {
       name: user.name,
       email: user.email,
       coupleId: user.coupleId,
+      avatar: user.avatar || null,
       token: generateToken(user._id)
     });
   } catch (error) {
@@ -55,7 +56,44 @@ export const login = async (req, res) => {
       name: user.name,
       email: user.email,
       coupleId: user.coupleId,
+      avatar: user.avatar || null,
       token: generateToken(user._id)
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const getProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).select("-password");
+    if (!user) return res.status(404).json({ message: "Usuario no encontrado" });
+    res.json({
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      coupleId: user.coupleId,
+      avatar: user.avatar || null
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const updateProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user) return res.status(404).json({ message: "Usuario no encontrado" });
+    const { name, avatar } = req.body;
+    if (name !== undefined) user.name = name;
+    if (avatar !== undefined) user.avatar = avatar;
+    await user.save();
+    res.json({
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      coupleId: user.coupleId,
+      avatar: user.avatar || null
     });
   } catch (error) {
     res.status(500).json({ message: error.message });

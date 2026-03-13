@@ -85,6 +85,8 @@ export const acceptCouple = async (req, res) => {
     request.status = "accepted";
     await request.save();
 
+    await createNotification(request.fromUserId, "couple_accepted", `${toUser.name} aceptó tu solicitud de pareja`);
+
     res.json(couple);
   } catch (error) {
     res.status(500).json({ message: error.message });

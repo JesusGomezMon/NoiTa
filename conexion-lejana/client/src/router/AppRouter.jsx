@@ -7,6 +7,7 @@ import Dashboard from "../pages/Dashboard";
 import Tasks from "../pages/Tasks";
 import Goals from "../pages/Goals";
 import Feed from "../pages/Feed";
+import Notifications from "../pages/Notifications";
 import SurpriseMessages from "../pages/SurpriseMessages";
 import Statistics from "../pages/Statistics";
 import Badges from "../pages/Badges";
@@ -34,6 +35,7 @@ export default function AppRouter() {
         <Route path="tasks" element={<Tasks />} />
         <Route path="goals" element={<Goals />} />
         <Route path="feed" element={<Feed />} />
+        <Route path="notifications" element={<Notifications />} />
         <Route path="surprises" element={<SurpriseMessages />} />
         <Route path="statistics" element={<Statistics />} />
         <Route path="badges" element={<Badges />} />

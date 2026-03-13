@@ -25,68 +25,52 @@ export default function Register() {
     }
   };
 
-  const inputStyle = {
-    padding: "0.75rem",
-    borderRadius: "8px",
-    border: "1px solid var(--color-border)",
-    background: "var(--color-surface)",
-    color: "var(--color-text)"
-  };
-
   return (
-    <div style={{ maxWidth: 400, margin: "4rem auto", padding: "2rem", position: "relative" }}>
+    <div className="auth-page">
       <LanguageToggle />
-      <h1 style={{ marginBottom: "1.5rem", fontSize: "1.75rem", color: "var(--color-text)" }}>{t("register.title")}</h1>
-      <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-        {error && <div style={{ color: "#e88a9d", fontSize: "0.9rem" }}>{error}</div>}
-        <input
-          type="text"
-          placeholder={t("register.name")}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-          style={inputStyle}
-        />
-        <input
-          type="email"
-          placeholder={t("register.email")}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          style={inputStyle}
-        />
-        <input
-          type="password"
-          placeholder={t("register.password")}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          style={inputStyle}
-        />
-        <input
-          type="text"
-          placeholder={t("register.city")}
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-          style={inputStyle}
-        />
-        <button
-          type="submit"
-          style={{
-            padding: "0.75rem",
-            background: "var(--color-primary)",
-            color: "white",
-            border: "none",
-            borderRadius: "8px",
-            fontWeight: 600
-          }}
-        >
-          {t("register.submit")}
-        </button>
-      </form>
-      <p style={{ marginTop: "1rem", color: "var(--color-text-muted)" }}>
-        {t("register.hasAccount")} <Link to="/login">{t("register.login")}</Link>
-      </p>
+      <div className="auth-card">
+        <h1 className="auth-title">{t("register.title")}</h1>
+        <form onSubmit={handleSubmit} className="auth-form">
+          {error && <div className="auth-error">{error}</div>}
+          <input
+            type="text"
+            className="field"
+            placeholder={t("register.name")}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+          <input
+            type="email"
+            className="field"
+            placeholder={t("register.email")}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            className="field"
+            placeholder={t("register.password")}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <input
+            type="text"
+            className="field"
+            placeholder={t("register.city")}
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+          />
+          <button type="submit" className="btn-primary" style={{ width: "100%" }}>
+            {t("register.submit")}
+          </button>
+        </form>
+        <p className="auth-footer">
+          {t("register.hasAccount")} <Link to="/login">{t("register.login")}</Link>
+        </p>
+      </div>
     </div>
   );
 }

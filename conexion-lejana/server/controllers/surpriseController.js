@@ -2,6 +2,7 @@ import SurpriseMessage from "../models/SurpriseMessage.js";
 import Couple from "../models/Couple.js";
 import User from "../models/User.js";
 import { createNotification } from "../utils/notificationService.js";
+import { checkAndAssignBadges } from "../utils/badgeService.js";
 
 export const getSurprises = async (req, res) => {
   try {
@@ -36,6 +37,7 @@ export const createSurprise = async (req, res) => {
       senderId: req.user._id,
       receiverId
     });
+    await checkAndAssignBadges(user.coupleId);
     res.status(201).json(surprise);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -59,6 +61,7 @@ export const openSurprise = async (req, res) => {
     }
     surprise.opened = true;
     await surprise.save();
+    await checkAndAssignBadges(surprise.coupleId);
     await createNotification(surprise.senderId, "surprise_opened", "Tu mensaje sorpresa fue abierto");
     res.json(surprise);
   } catch (error) {

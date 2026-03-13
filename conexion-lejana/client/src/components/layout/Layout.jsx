@@ -1,10 +1,12 @@
-import { Outlet, NavLink } from "react-router-dom";
+import { Outlet, NavLink, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useLanguage } from "../../context/LanguageContext";
+import { useNotifications } from "../../context/NotificationContext";
 
 export default function Layout() {
   const { user, logout } = useAuth();
   const { t, lang, toggleLang } = useLanguage();
+  const { unreadCount } = useNotifications();
 
   const navItems = [
     { to: "/", label: t("nav.home") },
@@ -14,68 +16,55 @@ export default function Layout() {
     { to: "/surprises", label: t("nav.surprises") },
     { to: "/statistics", label: t("nav.statistics") },
     { to: "/badges", label: t("nav.badges") },
+    { to: "/notifications", label: t("nav.notifications") },
     { to: "/profile", label: t("nav.profile") }
   ];
 
+  const initials = user?.name ? user.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase() : "?";
+
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      <header
-        style={{
-          background: "var(--color-surface)",
-          borderBottom: "1px solid var(--color-border)",
-          padding: "1rem 2rem",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          boxShadow: "0 1px 3px rgba(248, 180, 196, 0.2)"
-        }}
-      >
-        <NavLink to="/" style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--color-primary)" }}>
-          NoiTa
+      <nav className="nav">
+        <NavLink to="/" className="nav-logo">
+          NoiTa <span>♡</span>
         </NavLink>
-        <nav style={{ display: "flex", gap: "1.5rem", alignItems: "center" }}>
+        <ul className="nav-links">
           {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === "/"}
-              style={({ isActive }) => ({
-                color: isActive ? "#e88a9d" : "var(--color-text-muted)",
-                fontWeight: isActive ? 600 : 400
-              })}
-            >
-              {item.label}
-            </NavLink>
+            <li key={item.to}>
+              <NavLink
+                to={item.to}
+                end={item.to === "/"}
+                className={({ isActive }) => (isActive ? "active" : "")}
+                title={item.label}
+              >
+                {item.label}
+              </NavLink>
+            </li>
           ))}
-          <button
-            onClick={toggleLang}
-            style={{
-              background: "var(--color-accent)",
-              border: "1px solid var(--color-border)",
-              color: "var(--color-text)",
-              padding: "0.3rem 0.6rem",
-              borderRadius: "6px",
-              fontSize: "0.85rem"
-            }}
-          >
+        </ul>
+        <div className="nav-right">
+          <button type="button" className="nav-lang" onClick={toggleLang}>
             {lang === "es" ? "EN" : "ES"}
           </button>
-          <span style={{ color: "var(--color-text-muted)", fontSize: "0.9rem" }}>{user?.name}</span>
-          <button
-            onClick={logout}
-            style={{
-              background: "transparent",
-              border: "1px solid var(--color-border)",
-              color: "var(--color-text-muted)",
-              padding: "0.4rem 0.8rem",
-              borderRadius: "6px"
-            }}
-          >
+          {unreadCount > 0 && (
+            <Link to="/notifications" className="chip" style={{ fontSize: "0.75rem", padding: "0.25rem 0.5rem" }} title={t("nav.notifications")}>
+              {unreadCount}
+            </Link>
+          )}
+          <div className="nav-user">
+            {user?.avatar ? (
+              <img src={user.avatar} alt="" className="avatar-img avatar-sm" />
+            ) : (
+              <div className="avatar-sm">{initials}</div>
+            )}
+            <span>{user?.name || "Usuario"}</span>
+          </div>
+          <button type="button" className="btn-logout" onClick={logout}>
             {t("nav.logout")}
           </button>
-        </nav>
-      </header>
-      <main style={{ flex: 1, padding: "2rem" }}>
+        </div>
+      </nav>
+      <main className="main-layout">
         <Outlet />
       </main>
     </div>
